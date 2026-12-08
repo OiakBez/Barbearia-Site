@@ -8,6 +8,7 @@ from app.models import User, Professional, Service, Appointment
 from app.routes.main import main
 from app.routes.professionals import professionals
 from app.routes.auth import auth
+from app.routes.account import account
 
 load_dotenv()
 
@@ -36,5 +37,6 @@ def create_app():
     app.register_blueprint(main)
     app.register_blueprint(professionals)
     app.register_blueprint(auth)
+    app.register_blueprint(account)
 
     return app

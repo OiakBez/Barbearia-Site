@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha conta | Barbearia</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="account-page">
+
+    <main class="account-container">
+
+        <header class="account-header">
+            <div>
+                <span class="account-logo">BARBEARIA</span>
+                <h1>Minha conta</h1>
+                <p>Bem-vindo, {{ current_user.name }}.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+                {{ logout_form.hidden_tag() }}
+                <button type="submit" class="logout-button">
+                    Sair da conta
+                </button>
+            </form>
+        </header>
+
+        <section class="account-card">
+            <h2>Meus dados</h2>
+
+            <div class="account-info">
+                <div>
+                    <span>Nome</span>
+                    <strong>{{ current_user.name }}</strong>
+                </div>
+
+                <div>
+                    <span>E-mail</span>
+                    <strong>{{ current_user.email }}</strong>
+                </div>
+
+                <div>
+                    <span>Cliente desde</span>
+                    <strong>{{ current_user.created_at.strftime('%d/%m/%Y') }}</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="account-card">
+            <div class="section-heading">
+                <h2>Meus agendamentos</h2>
+                <span>{{ appointments|length }} registro(s)</span>
+            </div>
+
+            {% if appointments %}
+
+                <div class="appointments-list">
+
+                    {% for appointment in appointments %}
+
+                        <article class="appointment-item">
+
+                            <div class="appointment-date">
+                                <strong>
+                                    {{ appointment.scheduled_at.strftime('%d') }}
+                                </strong>
+
+                                <span>
+                                    {{ appointment.scheduled_at.strftime('%m/%Y') }}
+                                </span>
+                            </div>
+
+                            <div class="appointment-details">
+                                <h3>{{ appointment.service.name }}</h3>
+
+                                <p>
+                                    Profissional:
+                                    {{ appointment.professional.user.name }}
+                                </p>
+
+                                <p>
+                                    Horário:
+                                    {{ appointment.scheduled_at.strftime('%H:%M') }}
+                                </p>
+
+                                <p>
+                                    Valor:
+                                    R$ {{ "%.2f"|format(appointment.price_at_booking|float) }}
+                                </p>
+                            </div>
+
+                            <span class="appointment-status {{ appointment.status }}">
+                                {{ appointment.status|capitalize }}
+                            </span>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-appointments">
+                    <h3>Nenhum agendamento encontrado</h3>
+                    <p>
+                        Quando você realizar um agendamento,
+                        ele aparecerá nesta área.
+                    </p>
+                </div>
+
+            {% endif %}
+        </section>
+
+    </main>
+
+</body>
+</html>
