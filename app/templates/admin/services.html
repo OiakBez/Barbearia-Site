@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gerenciar serviços | Barbearia</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-page">
+
+    <main class="admin-container">
+
+        <header class="admin-header">
+            <div>
+                <span class="admin-logo">BARBEARIA</span>
+                <h1>Gerenciar serviços</h1>
+                <p>Cadastre e consulte os serviços oferecidos.</p>
+            </div>
+
+            <a href="{{ url_for('account.dashboard') }}">
+                Minha conta
+            </a>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="auth-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="admin-card">
+
+            <h2>Novo serviço</h2>
+
+            <form method="POST" class="admin-form">
+
+                {{ form.hidden_tag() }}
+
+                <div class="admin-field">
+                    {{ form.name.label }}
+                    {{ form.name(placeholder="Ex.: Corte masculino") }}
+
+                    {% for error in form.name.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="admin-field">
+                    {{ form.description.label }}
+                    {{ form.description(placeholder="Descreva o serviço...") }}
+
+                    {% for error in form.description.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="admin-form-row">
+
+                    <div class="admin-field">
+                        {{ form.price.label }}
+                        {{ form.price(placeholder="Ex.: 35.00", step="0.01") }}
+
+                        {% for error in form.price.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="admin-field">
+                        {{ form.duration_minutes.label }}
+                        {{ form.duration_minutes(placeholder="Ex.: 30") }}
+
+                        {% for error in form.duration_minutes.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                {{ form.submit(class="auth-submit") }}
+
+            </form>
+
+        </section>
+
+        <section class="admin-card">
+
+            <h2>Serviços cadastrados</h2>
+
+            {% if services %}
+
+                <div class="admin-services-list">
+
+                    {% for service in services %}
+
+                        <article class="admin-service-item">
+
+                            <div>
+                                <h3>{{ service.name }}</h3>
+
+                                <p>
+                                    {{ service.description or "Sem descrição." }}
+                                </p>
+                            </div>
+
+                            <div class="admin-service-info">
+                                <strong>
+                                    R$ {{ "%.2f"|format(service.price|float) }}
+                                </strong>
+
+                                <span>
+                                    {{ service.duration_minutes }} minutos
+                                </span>
+
+                                <span>
+                                    {{ "Ativo" if service.is_active else "Inativo" }}
+                                </span>
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-appointments">
+                    <h3>Nenhum serviço cadastrado</h3>
+                    <p>Os serviços adicionados aparecerão aqui.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>
