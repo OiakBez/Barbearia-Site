@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gerenciar profissionais | Barbearia</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-page">
+
+    <main class="admin-container">
+
+        <header class="admin-header">
+            <div>
+                <span class="admin-logo">BARBEARIA</span>
+                <h1>Gerenciar profissionais</h1>
+                <p>Cadastre os profissionais da equipe.</p>
+            </div>
+
+            <a href="{{ url_for('admin.services') }}">
+                Gerenciar serviços
+            </a>
+            
+            <a href="{{ url_for('admin.professionals') }}">
+                Gerenciar profissionais
+            </a>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="auth-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="admin-card">
+
+            <h2>Novo profissional</h2>
+
+            <form method="POST" class="admin-form">
+
+                {{ form.hidden_tag() }}
+
+                <div class="admin-field">
+                    {{ form.name.label }}
+                    {{ form.name(placeholder="Nome completo") }}
+
+                    {% for error in form.name.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="admin-field">
+                    {{ form.email.label }}
+                    {{ form.email(placeholder="profissional@email.com") }}
+
+                    {% for error in form.email.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="admin-field">
+                    {{ form.password.label }}
+                    {{ form.password(placeholder="Mínimo de 8 caracteres") }}
+
+                    {% for error in form.password.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="admin-field">
+                    {{ form.specialty.label }}
+                    {{ form.specialty(placeholder="Ex.: Barbeiro, especialista em degradê") }}
+
+                    {% for error in form.specialty.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="admin-field">
+                    {{ form.bio.label }}
+                    {{ form.bio(placeholder="Apresentação do profissional...") }}
+
+                    {% for error in form.bio.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                {{ form.submit(class="auth-submit") }}
+
+            </form>
+
+        </section>
+
+        <section class="admin-card">
+
+            <h2>Equipe cadastrada</h2>
+
+            {% if professionals %}
+
+                <div class="admin-services-list">
+
+                    {% for professional in professionals %}
+
+                        <article class="admin-service-item">
+
+                            <div>
+                                <h3>{{ professional.user.name }}</h3>
+
+                                <p>
+                                    {{ professional.specialty or "Especialidade não informada" }}
+                                </p>
+
+                                <p>
+                                    {{ professional.user.email }}
+                                </p>
+
+                                {% if professional.bio %}
+                                    <p>{{ professional.bio }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="admin-service-info">
+                                <strong>
+                                    {{ "Disponível" if professional.is_available else "Indisponível" }}
+                                </strong>
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-appointments">
+                    <h3>Nenhum profissional cadastrado</h3>
+                    <p>Os profissionais adicionados aparecerão aqui.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>
