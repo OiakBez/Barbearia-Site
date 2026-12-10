@@ -48,5 +48,12 @@ class Professional(db.Model):
         back_populates="professional"
     )
 
+    schedules = db.relationship(
+        "ProfessionalSchedule",
+        back_populates="professional",
+        cascade="all, delete-orphan",
+        order_by="ProfessionalSchedule.weekday, ProfessionalSchedule.start_time"
+    )
+
     def __repr__(self):
         return f"<Professional user_id={self.user_id}>"
